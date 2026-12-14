@@ -167,8 +167,7 @@ impl ServiceManager {
 
     /// Start all services in manifest
     fn start_services(&mut self, manifest: &ServiceManifest) -> Result<(), StartError> {
-        for i in 0..manifest.service_count {
-            let def = &manifest.services[i];
+        for def in &manifest.services[..manifest.service_count] {
             let name = core::str::from_utf8(&def.name)
                 .unwrap_or("unknown")
                 .trim_end_matches('\0');
